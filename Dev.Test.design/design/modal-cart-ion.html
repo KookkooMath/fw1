@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title></title>
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.js"></script>
+    <script nomodule src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core/css/ionic.bundle.css" />
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+
+<body>
+    <ion-app>
+        <ion-content mode="md" slot="fixed" class="ion-padding">
+            <ion-button id="open-modal" expand="block" >Open Modal</ion-button>
+            <ion-modal trigger="open-modal">
+
+                <!-- none selected quick cart-->
+                <div class="qcart-content-wrap ">
+                    <ion-list class="qcart-content">
+                        <div class="position-wrap">
+                            <!-- top section -->
+                            <div class="qcart-top-info-wrap">
+                                <ion-img class="product-img" src="assets/img/product-mock3.png"></ion-img>
+                                <ion-buttons class="qcart-closing-btn">
+                                    <ion-button>
+                                        <img src="assets/icon/closing-icon.svg">
+                                    </ion-button>
+                                </ion-buttons>
+                                <div class="qcart-info-right">
+                                    <span class="qcart-title">MY WHEY MAX <div class="selected-flavor">Flavor: <span id="product-flavor">None</span></div></span>
+                                    <p class="qcart-des">เวย์โปรตีนคุณภาพดี ที่ราคาคุ้มค่าที่สุด</p>
+                                        <div class="price-d" id="product-price-d">
+                                            
+                                            <span class="price-o" id="product-price-o"></span>
+                                        </div>
+                                    <div class="qcart-points">
+                                        <img src="assets/icon/clear-point-icon.svg"/><span class="point" id="product-points"> 0</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- mid and bottom section wrap -->
+                            <div class="qcart-select">Please select your options</div> <!-- กดตัวเลือกด้านล่าง เพื่อสั่งซื้อ -->
+                            <div class="qcart-exp">EXP:20/2021</div>
+                            <div class="qcart-mid-wrap">
+                                <!-- mid section -->
+                                <div class="qcart-selector-wrap">
+                                    
+                                    <div class="qcart-selector">
+                                        <div class="qcart-heading">Size <span class="select-num"> (Select 1)</span></div>
+                                        <ion-buttons class="selector-btn-wrap" id="weight-selector">
+                                            <ion-button class="selector-btn weight-btn" price-d="" price-o="79" point="50" weight="Sample">Sample <img class="flash" src="assets/icon/mnf.svg"></ion-button>
+                                            <ion-button class="selector-btn weight-btn" price-d="180" price-o="200" point="180" weight="250g">250g</ion-button>
+                                            <ion-button class="selector-btn weight-btn" price-d="450" price-o="500" point="450" weight="1lb">1lb</ion-button>
+                                            <ion-button class="selector-btn weight-btn" price-d="1749" price-o="1987" point="1749" weight="5lb">5lb <img class="flash" src="assets/icon/mnf.svg"></ion-button>
+                                            <ion-button class="selector-btn weight-btn" price-d="3375" price-o="3750" point="3375" weight="10lb">10lb</ion-button>
+                                        </ion-buttons>
+                                    </div>
+                                    <div class="qcart-selector">
+                                        <div class="qcart-heading">Flavor / Selections <span class="select-num"> (Select 1)</span></div>
+                                        <ion-buttons class="selector-btn-wrap" id="flavor-selector">
+                                            <ion-button class="selector-btn flavor-btn disable" flavor="Chocolate">Chocolate</ion-button>
+                                            <ion-button class="selector-btn flavor-btn disable" flavor="Matcha Green Tea">Matcha Green Tea</ion-button>
+                                            <ion-button class="selector-btn flavor-btn disable" flavor="Vanilla">Vanilla</ion-button>
+                                            <ion-button class="selector-btn flavor-btn disable" disabled="true" flavor="Cafe Mocha">Cafe Mocha</ion-button>
+                                            <ion-button class="selector-btn flavor-btn disable" flavor="Orange Yuzu">Super Yummy Japanese Home Made Orange Yuzu</ion-button>
+                                        </ion-buttons>
+                                    </div>
+                                </div>
+                                <!-- bottom section -->
+                                <ion-footer class="qcart-confirm-footer">
+                                    <div class="qcart-confirm" lines="none">
+                                        <div class="qcart-qty-wrap">
+                                            <p class="qty-left">Quantity</p>
+                                            <div class="qty-right">
+                                                <ion-button class="qcart-btn-qty" id="qty-sub">
+                                                    <img src="assets/icon/subtract-icon.svg">
+                                                </ion-button>
+                                                <span class="quickcart-text-qty" id="qty-value">0</span>
+                                                <ion-button class="qcart-btn-qty" id="qty-add">
+                                                    <img src="assets/icon/add-icon.svg">
+                                                </ion-button>
+                                            </div>
+                                        </div>
+                                        <!-- for buttons use add,buy,remove,update,inactive for 50% width, add extension -f for width 100%, example: add-f -->
+                                        <!--
+                                        <ion-buttons class="qcart-mix-btn-wrap">
+                                            <ion-button slot="start" class="qcart-btn add">Add to Cart</ion-button>
+                                            <ion-button class="qcart-btn buy">Buy Now</ion-button>
+                                        </ion-buttons>
+                                        -->
+                                        <ion-button id="add-to-cart" expand="block" class="qcart-btn inactive-f" disabled>
+                                            Add to Cart
+                                        </ion-button>
+
+                                        <!--
+                                        <ion-buttons class="qcart-mix-btn-wrap">
+                                            <ion-button slot="start" expand="block" class="qcart-btn remove">Remove</ion-button>
+                                        </ion-buttons>
+                                        -->
+                                        <!--
+                                        <ion-buttons class="qcart-mix-btn-wrap">
+                                            <ion-button slot="start" class="qcart-btn inactive">Add to Cart</ion-button>
+                                            <ion-button class="qcart-btn inactive">Buy Now</ion-button>
+                                        </ion-buttons>
+                                        -->
+                                    </div>
+                                </ion-footer>
+                            </div>
+                        </div>
+                    </ion-list>
+                </div>
+            </ion-modal>
+        </ion-content>
+    </ion-app>
+
+    <script>
+        var modal = document.querySelector('ion-modal');
+        modal.initialBreakpoint = "0.85";
+        modal.breakpoints = [0, 0.85];
+    </script>
+<link rel="stylesheet" href="assets/css/custom.css">
+<script src="assets/js/modal-cart.js"></script>
+</body>
+
+</html>
